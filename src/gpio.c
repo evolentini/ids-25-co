@@ -53,7 +53,7 @@ struct gpio_s {
     uint8_t bit;  /**< Bit del GPIO */
     bool output;  /**< Indica si el GPIO es de salida o entrada */
 #ifndef USE_DYNAMIC_MEM
-    bool used;
+    bool used; /**< Indica si la instancia está en uso */
 #endif
 };
 
@@ -68,6 +68,14 @@ struct gpio_s {
 /* === Private function implementation ========================================================= */
 
 #ifndef USE_DYNAMIC_MEM
+/**
+ * @brief Asigna una instancia de GPIO de forma estática
+ *
+ * Esta función busca una instancia de GPIO que no esté en uso y la asigna.
+ * Si no hay instancias disponibles, retorna NULL.
+ *
+ * @return gpio_t Puntero a la instancia de GPIO asignada o NULL si no hay instancias disponibles.
+ */
 static gpio_t allocateInstance() {
     static struct gpio_s instances[GPIO_MAX_INSTANCES] = {0};
 
