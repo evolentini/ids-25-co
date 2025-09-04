@@ -1,5 +1,4 @@
 /*
-prender mas de un led, apagar uno y verificar que el resto siguen sin cambiod
 prender un led y apagarlo en ambos extremos
 prender todos los leds
 prender y apagar todos los leds
@@ -44,4 +43,12 @@ void test_prender_un_led_cualquiera_y_apagarlo(void) {
     LedsTurnOn(5);
     LedsTurnOff(5);
     TEST_ASSERT_EQUAL_HEX16(0x0000, puerto_virtual);
+}
+
+// prender mas de un led, apagar uno y verificar que el resto siguen sin cambios
+void test_prender_mas_de_un_led_apagar_uno_y_verificar_que_el_resto_sigue_sin_cambios(void) {
+    LedsTurnOn(3);
+    LedsTurnOn(5);
+    LedsTurnOff(3);
+    TEST_ASSERT_EQUAL_HEX16(1 << 4, puerto_virtual);
 }
