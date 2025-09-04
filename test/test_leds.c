@@ -1,5 +1,4 @@
 /*
-prender un led y apagarlo cualquiera
 prender mas de un led, apagar uno y verificar que el resto siguen sin cambiod
 prender un led y apagarlo en ambos extremos
 prender todos los leds
@@ -17,7 +16,10 @@ agregar prueba para forzar la verificación de rangos
 #include "unity.h"
 #include "leds.h"
 
+static uint16_t puerto_virtual;
+
 void setUp(void) {
+    LedsInitDriver(&puerto_virtual);
 }
 
 void tearDown(void) {
@@ -33,9 +35,13 @@ void test_al_iniciar_todos_los_leds_estan_apagados(void) {
 
 // prender un led y verificar que no cambia el resto
 void test_prender_un_led_y_verificar_que_no_cambia_el_resto(void) {
-    uint16_t puerto_virtual;
-
-    LedsInitDriver(&puerto_virtual);
     LedsTurnOn(3);
     TEST_ASSERT_EQUAL_HEX16(1 << 2, puerto_virtual);
+}
+
+// prender un led cualquiera y apagarlo
+void test_prender_un_led_cualquiera_y_apagarlo(void) {
+    LedsTurnOn(5);
+    LedsTurnOff(5);
+    TEST_ASSERT_EQUAL_HEX16(0x0000, puerto_virtual);
 }
