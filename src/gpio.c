@@ -28,7 +28,6 @@ SPDX-License-Identifier: MIT
 #include "gpio.h"
 #include <string.h>
 #include <stddef.h>
-#include <config.h>
 
 /* === Macros definitions ====================================================================== */
 
@@ -115,7 +114,7 @@ void gpioSetOutput(gpio_t self, bool output) {
 
 void gpioSetState(gpio_t self, bool state) {
     if (self->output) {
-        hal_gpio_set_output(self->port, self->bit, output);
+        // hal_gpio_set_output(self->port, self->bit, output);
     }
 }
 
